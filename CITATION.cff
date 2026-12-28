@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite arXiv:2612.27160 and this repository."
+title: "dense-qcd-masters: exact four-loop master integrals for the pressure of cold and dense QCD"
+version: "0.1"
+date-released: "2026-12-28"
+license: CC-BY-4.0
+authors:
+  - family-names: "Seppänen"
+    given-names: "Kaapo"
+references:
+  - type: article
+    title: "The full four-loop contribution to the pressure of cold and dense QCD"
+    identifiers:
+      - type: other
+        value: "arXiv:2612.27160"
+    url: "https://arxiv.org/abs/2612.27160"
+    authors:
+      - family-names: "Kärkkäinen"
+        given-names: "Aapeli"
+      - family-names: "Navarrete"
+        given-names: "Pablo"
+      - family-names: "Nurmela"
+        given-names: "Mika"
+      - family-names: "Paatelainen"
+        given-names: "Risto"
+      - family-names: "Schröder"
+        given-names: "York"
+      - family-names: "Seppänen"
+        given-names: "Kaapo"

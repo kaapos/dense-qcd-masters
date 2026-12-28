@@ -1,0 +1,223 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\Lb}{\bar\Lambda}
+\newcommand{\AUTHORS}{Kaapo Seppänen}
+\hypersetup{pdfauthor={Kaapo Seppänen},pdftitle={Exact four-loop results for the pressure of cold and dense QCD}}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exact four-loop results for the pressure of cold and dense QCD}\\[6pt]
+{\large The $\varepsilon^0$ coefficients of all 78 four-loop master integrals of arXiv:2612.27160}\\[10pt]
+\AUTHORS\\[4pt]
+28 December 2026 \quad (version 0.1)
+\end{center}
+
+Ref.~\cite{paper} computed the four-loop contribution to the pressure of cold and dense QCD. For 61 of its 78
+four-loop master integrals, Table~11 of Ref.~\cite{paper} gives the $\varepsilon^0$ coefficient numerically.
+Here we give all 78 in closed form, and with them the exact form of the constant $c_0$ and of further quantities
+that Ref.~\cite{paper} gives numerically. All results agree with the numerical values of Ref.~\cite{paper}
+(largest deviation $2.26\,\sigma$). The derivations, and code that verifies them, will be added in a later version.
+The results are also provided in machine-readable form (CSV and Mathematica) in the accompanying repository.
+
+\section*{Conventions}
+Notation and normalizations are those of Ref.~\cite{paper} (arXiv:2612.27160v1), with quark chemical potential $\mu=1$.
+The master integrals $I_n$, $n=1,\dots,78$, are numbered as in Table~11 of Ref.~\cite{paper}. With the common factor
+$(4\pi)^{-8}(\Lb/2)^{8\varepsilon}$ omitted,
+\begin{equation*}
+I_n = \frac{c^{(n)}_{-2}}{\varepsilon^2}+\frac{c^{(n)}_{-1}}{\varepsilon}+I_n^{(0)}+\mathcal O(\varepsilon),
+\end{equation*}
+where the pole coefficients are given in Ref.~\cite{paper}. We write $L=\ln 2$ and $\zeta_3=\zeta(3)$. Every result in this
+note is a rational linear combination of $1,\ L,\ L^2,\ L^3,\ \pi^2,\ \pi^2 L,\ \zeta_3,\ \pi^4$.
+Numbers with an uncertainty in parentheses are the numerical results of Ref.~\cite{paper}; the column $\Delta/\sigma$
+gives (exact $-$ Ref.~\cite{paper})/(quoted uncertainty).
+\section*{Main result: $c_0$ at $N_c=N_f=3$}
+\begin{equation*}
+\begin{aligned}
+c_0 &= -\frac{32437}{648}+\frac{362}{27} L+\frac{201}{64} \pi^{2}+\frac{137}{9} L^{2}+\frac{305}{324} \pi^{2} L-\frac{16}{9} L^{3}-\frac{29179}{864} \zeta_3-\frac{3}{80} \pi^{4}\\
+&= -40.85432907480570 \qquad\text{(Ref.~\cite{paper}, Eq.~(6.2): $-40.84(5)$;\ $\Delta/\sigma = -0.29$)}.
+\end{aligned}
+\end{equation*}
+The constant term of $p/p_{\mathrm{free}}$ at order $(\alpha_s/\pi)^3$, Eq.~(6.3) of Ref.~\cite{paper}, becomes
+$5.1342(48) + \tfrac{2}{3}c_0 = -22.1020(48)$, compared with $-22.09(4)$ in Ref.~\cite{paper} ($\Delta/\sigma = -0.30$);
+the remaining uncertainty is that of the soft and mixed contribution $5.1342(48)$.
+\section*{$c_0$ for general $N_c$, $N_f$}
+Eq.~(6.1) of Ref.~\cite{paper}: $c_0=a_1 N_f + a_2\, C_F^2/N_f + a_3\, C_A C_F/N_f + a_4\, C_A^2/N_f + a_5\, C_F + a_6\, C_A$, with
+\begin{align*}
+a_1 &= -\frac{83}{162}+\frac{145}{54} L-\frac{157}{576} \pi^{2}-\frac{4}{9} L^{2}+\frac{5}{6} \pi^{2} L-\frac{55}{16} \zeta_3\\
+a_2 &= -\frac{153}{32}+\frac{28}{3} L-\frac{1}{6} \pi^{2}-\frac{1}{3} \pi^{2} L-\frac{11}{4} \zeta_3\\
+a_3 &= \frac{4673}{288}+\frac{4}{9} L-\frac{5}{12} \pi^{2}+\frac{1}{3} \pi^{2} L+\frac{5}{12} \zeta_3\\
+a_4 &= -\frac{27823}{1296}-\frac{23}{9} L+\frac{1}{4} \pi^{2}-\frac{1}{12} \pi^{2} L+\frac{41}{16} \zeta_3\\
+a_5 &= \frac{6581}{864}-\frac{82}{27} L-\frac{389}{216} \pi^{2}+\frac{32}{3} L^{2}+\frac{7}{3} \pi^{2} L-\frac{16}{3} L^{3}-\frac{137}{16} \zeta_3\\
+a_6 &= -\frac{5647}{1296}+\frac{197}{54} L+\frac{451}{216} \pi^{2}+\frac{7}{9} L^{2}-\frac{14}{9} \pi^{2} L+\frac{16}{9} L^{3}-\frac{199}{32} \zeta_3-\frac{1}{80} \pi^{4}
+\end{align*}
+\begin{center}\small
+\begin{tabular}{@{}l>{$}r<{$}>{$}r<{$}>{$}r<{$}@{}}
+\toprule
+& \text{exact} & \text{Ref.~\cite{paper}} & \Delta/\sigma\\
+\midrule
+$a_1$ & 0.01403204864 & 0.011(4) & +0.76\\
+$a_2$ & -5.542829687 & -5.58(4) & +0.93\\
+$a_3$ & 15.20264456 & 15.25(5) & -0.95\\
+$a_4$ & -18.26215912 & -18.272(15) & +0.66\\
+$a_5$ & -3.244013769 & -3.17(5) & -1.48\\
+$a_6$ & 0.4099502981 & 0.384(27) & +0.96\\
+\bottomrule
+\end{tabular}
+\end{center}
+The value of $a_1$ agrees with the large-$N_f$ value $0.014032$ quoted in Ref.~\cite{paper}.
+\section*{Renormalized colour sectors}
+Eqs.~(5.7) and (5.8) of Ref.~\cite{paper}. Poles and logarithms of $p^{\mathrm R}_{4ji}$ agree exactly with
+Ref.~\cite{paper}. The constant terms are
+\begin{align*}
+p^{\mathrm R}_{410} &= -\frac{111292}{81}-\frac{1472}{9} L+16 \pi^{2}-\frac{16}{3} \pi^{2} L+164 \zeta_3\\
+p^{\mathrm R}_{411} &= \frac{9346}{9}+\frac{256}{9} L-\frac{80}{3} \pi^{2}+\frac{64}{3} \pi^{2} L+\frac{80}{3} \zeta_3\\
+p^{\mathrm R}_{412} &= -306+\frac{1792}{3} L-\frac{32}{3} \pi^{2}-\frac{64}{3} \pi^{2} L-176 \zeta_3\\
+p^{\mathrm R}_{420} &= -\frac{79036}{81}-\frac{22016}{27} L+\frac{5420}{27} \pi^{2}-\frac{1664}{9} L^{2}-\frac{160}{9} \pi^{2} L+\frac{1024}{9} L^{3}-398 \zeta_3-\frac{4}{5} \pi^{4}\\
+p^{\mathrm R}_{421} &= \frac{51178}{27}+\frac{32768}{27} L-\frac{5992}{27} \pi^{2}+\frac{2048}{3} L^{2}+\frac{128}{3} \pi^{2} L-\frac{1024}{3} L^{3}-548 \zeta_3\\
+p^{\mathrm R}_{430} &= -\frac{6976}{81}+\frac{3200}{27} L-\frac{101}{9} \pi^{2}-\frac{256}{9} L^{2}+\frac{536}{9} \pi^{2} L-220 \zeta_3
+\end{align*}
+\begin{center}\small
+\begin{tabular}{@{}l>{$}r<{$}>{$}r<{$}>{$}r<{$}@{}}
+\toprule
+& \text{exact} & \text{Ref.~\cite{paper}} & \Delta/\sigma\\
+\midrule
+$p^{\mathrm R}_{410}$ & -1168.778183 & -1169.4(10) & +0.62\\
+$p^{\mathrm R}_{411}$ & 972.9692515 & 975.7(30) & -0.91\\
+$p^{\mathrm R}_{412}$ & -354.7410999 & -357.3(26) & +0.98\\
+$p^{\mathrm R}_{420}$ & -288.6236234 & -290.3(17) & +0.99\\
+$p^{\mathrm R}_{421}$ & 393.8604434 & 398.7(35) & -1.38\\
+$p^{\mathrm R}_{430}$ & 14.57451264 & 14.35(27) & +0.83\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{Further quantities}
+The infrared-pole coefficient $\kappa_{\mathrm{IR}}$ (App.~E of Ref.~\cite{paper}), the finite term of the bare $p_{421}$
+(Eq.~(5.2)), and the finite terms inside the brackets of the localized contributions
+$\dot{\mathcal I}^{\mathrm{loc}}_{75\text{--}78}$ (App.~D):
+\begin{align*}
+\kappa_{\mathrm{IR}} &= 6-\frac{1}{2} \pi^{2}\\
+p_{421}^{\mathrm{bare}} &= \frac{41422}{27}+\frac{28160}{27} L-\frac{5704}{27} \pi^{2}+\frac{2048}{3} L^{2}+\frac{128}{3} \pi^{2} L-\frac{1024}{3} L^{3}-\frac{1324}{3} \zeta_3\\
+\dot{\mathcal I}^{\mathrm{loc}}_{75} &= \frac{23377}{108}+\frac{128}{27} L-\frac{1015}{27} \pi^{2}+\frac{520}{3} \zeta_3+\frac{1}{5} \pi^{4}\\
+\dot{\mathcal I}^{\mathrm{loc}}_{76} &= \frac{3547}{36}-\pi^{2}-\frac{16}{3} \zeta_3\\
+\dot{\mathcal I}^{\mathrm{loc}}_{77} &= \frac{23441}{108}+\frac{6688}{27} L-\frac{1039}{27} \pi^{2}-\frac{448}{9} L^{2}+\frac{256}{9} L^{3}+\frac{220}{3} \zeta_3+\frac{1}{5} \pi^{4}\\
+\dot{\mathcal I}^{\mathrm{loc}}_{78} &= \frac{6733}{324}-\frac{11200}{81} L+\frac{295}{81} \pi^{2}-\frac{512}{27} L^{2}-\frac{160}{27} \pi^{2} L+82 \zeta_3
+\end{align*}
+\begin{center}\small
+\begin{tabular}{@{}l>{$}r<{$}>{$}r<{$}>{$}r<{$}@{}}
+\toprule
+& \text{exact} & \text{Ref.~\cite{paper}} & \Delta/\sigma\\
+\midrule
+$\kappa_{\mathrm{IR}}$ & 1.065197799 & 1.0655(20) & -0.15\\
+$p_{421}^{\mathrm{bare}}$ & 147.7251746 & 152.5(35) & -1.36\\
+$\dot{\mathcal I}^{\mathrm{loc}}_{75}$ & 76.55406557 & 76.71(11) & -1.42\\
+$\dot{\mathcal I}^{\mathrm{loc}}_{76}$ & 82.24720323 & 82.227(30) & +0.67\\
+$\dot{\mathcal I}^{\mathrm{loc}}_{77}$ & 102.1338968 & 102.06(13) & +0.57\\
+$\dot{\mathcal I}^{\mathrm{loc}}_{78}$ & 9.801216479 & 9.789(15) & +0.81\\
+\bottomrule
+\end{tabular}
+\end{center}
+\section*{The \texorpdfstring{$\varepsilon^0$}{eps0} coefficients of the 78 four-loop masters}
+For 61 masters Table~11 of Ref.~\cite{paper} gives a numerical value, compared in the last two columns
+(largest deviation $2.26\,\sigma$, $\chi^2 = 57.5$ for 61 values). For the other 17 masters Table~11 gives
+the closed form, and it agrees identically with ours.
+{\small\renewcommand{\arraystretch}{1.55}
+\begin{longtable}{@{}r>{\raggedright\arraybackslash}p{0.55\textwidth}rrr@{}}
+\toprule
+$n$ & $I_n^{(0)}$ & value & Ref.~\cite{paper} & $\Delta/\sigma$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & $92-4 \pi^{2}$ & $52.52158240$ & closed form & \\
+2 & $2$ & $2.000000000$ & closed form & \\
+3 & $-64+2 \pi^{2}$ & $-44.26079120$ & closed form & \\
+4 & $392-8 \pi^{2}$ & $313.0431648$ & closed form & \\
+5 & $-32$ & $-32.00000000$ & closed form & \\
+6 & $56-2 \pi^{2}$ & $36.26079120$ & closed form & \\
+7 & $1344-16 \pi^{2}$ & $1186.086330$ & closed form & \\
+8 & $-296+4 \pi^{2}$ & $-256.5215824$ & closed form & \\
+9 & $\frac{71}{2}-2 \pi^{2}$ & $15.76079120$ & closed form & \\
+10 & $\frac{263}{2}+32 L-\frac{20}{3} \pi^{2}$ & $87.88334710$ & $87.88332(30)$ & $+0.09$\\
+11 & $800+64 L-\frac{32}{3} \pi^{2}-56 \zeta_3$ & $671.7704527$ & closed form & \\
+12 & $80-32 L+\frac{20}{3} \pi^{2}+16 \zeta_3$ & $142.8495633$ & $142.8494(16)$ & $+0.10$\\
+13 & $-\frac{110}{27}-\frac{112}{9} L+\frac{37}{9} \pi^{2}+8 \zeta_3$ & $37.49158989$ & $37.4917(30)$ & $-0.04$\\
+14 & $\frac{1047}{8}+16 L-\frac{5}{3} \pi^{2}-7 \zeta_3$ & $117.1016159$ & $117.1016(6)$ & $+0.03$\\
+15 & $-\frac{193}{36}-\frac{8}{3} L+\frac{19}{6} \pi^{2}+4 \zeta_3$ & $28.85247129$ & $28.8523(13)$ & $+0.13$\\
+16 & $740-8 \pi^{2}-16 \zeta_3$ & $641.8102543$ & closed form & \\
+17 & $-214+2 \pi^{2}$ & $-194.2607912$ & closed form & \\
+18 & $152-\pi^{2}$ & $142.1303956$ & closed form & \\
+19 & $\frac{647}{8}-\frac{1}{2} \pi^{2}+4 \zeta_3$ & $80.74842541$ & closed form & \\
+20 & $464-4 \pi^{2}$ & $424.5215824$ & closed form & \\
+21 & $\frac{18328}{9}-\frac{6208}{9} L-\frac{52}{3} \pi^{2}+\frac{128}{3} L^{2}$ & $1407.753108$ & $1407.75(5)$ & $+0.06$\\
+22 & $\frac{14152}{3}-\frac{5632}{3} L-32 \pi^{2}+256 L^{2}-\frac{32}{3} \pi^{2} L-216 \zeta_3$ & $2890.617756$ & $2890.61(6)$ & $+0.13$\\
+23 & $800-6 \pi^{2}-24 \zeta_3$ & $711.9330079$ & $711.98(4)$ & $-1.17$\\
+24 & $\frac{14152}{3}-\frac{7744}{3} L-16 \pi^{2}+128 L^{2}-32 \pi^{2} L+240 \zeta_3$ & $2901.252553$ & $2901.23(6)$ & $+0.38$\\
+25 & $-\frac{33}{2}$ & $-16.50000000$ & closed form & \\
+26 & $\frac{55553}{54}+\frac{1280}{27} L-\frac{286}{27} \pi^{2}-\frac{112}{3} \zeta_3$ & $912.1980805$ & $912.22(5)$ & $-0.44$\\
+27 & $592-6 \pi^{2}$ & $532.7823736$ & closed form & \\
+28 & $\frac{70622}{27}-\frac{15296}{27} L-\frac{76}{3} \pi^{2}+\frac{256}{9} L^{2}-\frac{208}{3} \zeta_3$ & $1903.242545$ & $1903.24(6)$ & $+0.04$\\
+29 & $\frac{4934}{9}-\frac{3680}{9} L-\frac{5}{3} \pi^{2}+\frac{64}{3} L^{2}+42 \zeta_3$ & $309.0887553$ & $309.090(8)$ & $-0.16$\\
+30 & $\frac{8921}{27}-\frac{1168}{9} L-\frac{28}{3} \pi^{2}+\frac{32}{3} L^{2}-6 \zeta_3$ & $146.2484896$ & $146.2501(12)$ & $-1.34$\\
+31 & $\frac{10954}{9}-\frac{6496}{9} L-\frac{16}{3} \pi^{2}+\frac{256}{3} L^{2}-\frac{8}{9} \pi^{2} L-8 \zeta_3$ & $689.4762238$ & $689.46(5)$ & $+0.32$\\
+32 & $\frac{16873}{27}-\frac{6448}{27} L-\frac{325}{36} \pi^{2}+\frac{320}{9} L^{2}-\frac{94}{9} \pi^{2} L-2 \zeta_3$ & $313.5188067$ & $313.544(27)$ & $-0.93$\\
+33 & $\frac{11299}{27}-\frac{5728}{27} L-\frac{76}{27} \pi^{2}+\frac{224}{9} L^{2}-\frac{38}{9} \pi^{2} L+\frac{289}{12} \zeta_3$ & $255.6733651$ & $255.6749(13)$ & $-1.18$\\
+34 & $\frac{1835}{24}-\frac{626}{9} L+\frac{1141}{288} \pi^{2}+\frac{16}{3} L^{2}-\frac{3}{4} \pi^{2} L+\frac{415}{16} \zeta_3$ & $95.95750031$ & $95.958(11)$ & $-0.05$\\
+35 & $-161+2 \pi^{2}+12 \zeta_3$ & $-126.8361084$ & $-126.866(23)$ & $+1.30$\\
+36 & $\frac{87931}{216}+\frac{544}{27} L-\frac{34}{9} \pi^{2}-\frac{128}{9} L^{2}-\frac{37}{3} \zeta_3$ & $362.1099449$ & $362.060(27)$ & $+1.85$\\
+37 & $\frac{7085}{24}-\frac{5}{2} \pi^{2}+2 \zeta_3$ & $272.9384361$ & $272.948(9)$ & $-1.06$\\
+38 & $-\frac{1421}{48}+\frac{1}{4} \pi^{2}-7 \zeta_3$ & $-35.55116389$ & $-35.555(27)$ & $+0.14$\\
+39 & $\frac{9274}{27}-\frac{256}{27} L-\frac{67}{27} \pi^{2}-\frac{46}{3} \zeta_3$ & $293.9866396$ & $293.97(5)$ & $+0.33$\\
+40 & $-47+\frac{64}{3} L-\frac{1}{6} \pi^{2}-\zeta_3$ & $-35.05985112$ & $-35.039(23)$ & $-0.91$\\
+41 & $-\frac{1943}{72}+\frac{1840}{9} L-\frac{5}{3} \pi^{2}-\frac{32}{3} L^{2}-21 \zeta_3$ & $67.90661135$ & $67.898(21)$ & $+0.41$\\
+42 & $\frac{407}{8}-\frac{1}{2} \pi^{2}-6 \zeta_3$ & $38.72785638$ & $38.702(30)$ & $+0.86$\\
+43 & $\frac{204157}{108}-\frac{30304}{27} L-\frac{128}{9} \pi^{2}+\frac{1088}{9} L^{2}-\frac{256}{9} L^{3}+\frac{182}{3} \zeta_3$ & $1093.540543$ & $1093.570(29)$ & $-1.02$\\
+44 & $\frac{8611}{24}+320 L+\frac{2}{9} \pi^{2}-\frac{128}{3} L^{2}-\frac{64}{9} \pi^{2} L+\frac{256}{9} L^{3}-\frac{313}{3} \zeta_3$ & $397.7030387$ & $397.67(6)$ & $+0.55$\\
+45 & $-\frac{32}{27}+\frac{1280}{27} L+\frac{4}{9} \pi^{2}-\frac{64}{9} L^{2}-\frac{104}{3} \zeta_3$ & $-9.026244300$ & $-8.996(14)$ & $-2.16$\\
+46 & $\frac{22805}{108}+\frac{2176}{27} L-\frac{113}{27} \pi^{2}+\frac{128}{3} L^{2}+\frac{32}{9} \pi^{2} L-\frac{200}{3} \zeta_3$ & $190.3998854$ & $190.422(24)$ & $-0.92$\\
+47 & $\frac{29231}{72}-\frac{448}{9} L-\frac{13}{6} \pi^{2}-\frac{128}{3} L^{2}-\frac{32}{9} \pi^{2} L+38 \zeta_3$ & $350.9536056$ & $350.953(17)$ & $+0.04$\\
+48 & $\frac{18689}{216}-\frac{256}{27} L+\frac{1}{54} \pi^{2}-\frac{28}{3} \zeta_3$ & $68.91465868$ & $68.911(31)$ & $+0.12$\\
+49 & $\frac{895}{16}-\frac{1}{4} \pi^{2}-6 \zeta_3$ & $46.25775748$ & $46.256(5)$ & $+0.35$\\
+50 & $\frac{49571}{108}-\frac{6032}{27} L-\frac{74}{27} \pi^{2}+32 L^{2}-\frac{8}{3} \zeta_3$ & $289.2555107$ & $289.253(18)$ & $+0.14$\\
+51 & $\frac{132925}{216}-\frac{8864}{27} L-\frac{137}{54} \pi^{2}+\frac{128}{9} L^{2}-2 \zeta_3$ & $367.2253102$ & $367.196(15)$ & $+1.95$\\
+52 & $\frac{53411}{216}-\frac{6736}{27} L-\frac{4}{27} \pi^{2}+32 L^{2}+\frac{83}{3} \zeta_3$ & $121.5150031$ & $121.484(17)$ & $+1.82$\\
+53 & $-\frac{1037}{8}+\frac{3}{2} \pi^{2}+4 \zeta_3$ & $-110.0123658$ & $-109.986(20)$ & $-1.32$\\
+54 & $-\frac{933}{8}+\pi^{2}+12 \zeta_3$ & $-92.33071276$ & $-92.320(21)$ & $-0.51$\\
+55 & $\frac{12845}{36}-\frac{160}{9} L-\frac{38}{9} \pi^{2}-\frac{64}{3} L^{2}-\frac{16}{9} \pi^{2} L+19 \zeta_3$ & $303.2387578$ & $303.21(4)$ & $+0.72$\\
+56 & $\frac{134519}{432}-\frac{1376}{27} L-\frac{505}{108} \pi^{2}-\frac{160}{9} L^{2}-\frac{16}{9} \pi^{2} L+37 \zeta_3$ & $253.6849843$ & $253.665(23)$ & $+0.87$\\
+57 & $\frac{88481}{216}-\frac{2848}{27} L-\frac{289}{54} \pi^{2}-\frac{32}{9} L^{2}-\frac{16}{9} \pi^{2} L+51 \zeta_3$ & $331.1340968$ & $331.13(4)$ & $+0.10$\\
+58 & $\frac{48499}{108}+\frac{3704}{27} L-\frac{113}{54} \pi^{2}-\frac{208}{9} L^{2}-\frac{32}{9} \pi^{2} L+\frac{128}{9} L^{3}-\frac{154}{3} \zeta_3$ & $431.1043679$ & $431.24(6)$ & $-2.26$\\
+59 & $\frac{36863}{108}+\frac{1912}{27} L+\frac{11}{27} \pi^{2}-\frac{70}{9} \pi^{2} L+\frac{128}{9} L^{3}-\frac{142}{3} \zeta_3$ & $289.0606379$ & $289.36(17)$ & $-1.76$\\
+60 & $\frac{3815}{4}-\frac{2432}{9} L-\frac{407}{54} \pi^{2}+\frac{64}{9} L^{2}-\frac{32}{9} \pi^{2} L+\frac{139}{3} \zeta_3$ & $726.8466425$ & $726.882(35)$ & $-1.01$\\
+61 & $\frac{13129}{144}-\frac{320}{9} L+\frac{127}{108} \pi^{2}-\frac{448}{9} L^{2}-\frac{32}{9} \pi^{2} L+\frac{170}{3} \zeta_3$ & $98.01110611$ & $98.04(4)$ & $-0.72$\\
+62 & $\frac{85369}{54}-\frac{18560}{27} L-\frac{386}{27} \pi^{2}+\frac{128}{3} L^{2}+\frac{88}{3} \zeta_3$ & $1019.093777$ & $1019.13(4)$ & $-0.91$\\
+63 & $\frac{3389}{48}-\frac{1}{2} \pi^{2}+\frac{11}{2} \zeta_3$ & $72.28067743$ & $72.31(4)$ & $-0.73$\\
+64 & $\frac{1131}{4}-\frac{5}{2} \pi^{2}+3 \zeta_3$ & $261.6821597$ & $261.701(14)$ & $-1.35$\\
+65 & $\frac{3743}{144}+\frac{64}{9} L-\frac{5}{36} \pi^{2}-3 \zeta_3$ & $25.94515307$ & $25.970(18)$ & $-1.38$\\
+66 & $\frac{164023}{432}-\frac{640}{27} L-\frac{265}{108} \pi^{2}+\frac{8}{3} \zeta_3$ & $342.2411152$ & $342.25(5)$ & $-0.18$\\
+67 & $-\frac{543}{16}+\frac{1}{4} \pi^{2}+20 \zeta_3$ & $-7.428960837$ & $-7.446(16)$ & $+1.06$\\
+68 & $\frac{1023}{8}-\pi^{2}-4 \zeta_3$ & $113.1971680$ & $113.140(32)$ & $+1.79$\\
+69 & $\frac{103469}{108}-\frac{5960}{27} L-\frac{629}{54} \pi^{2}+\frac{464}{9} L^{2}+\frac{16}{9} \pi^{2} L-\frac{128}{9} L^{3}+\frac{14}{3} \zeta_3$ & $727.8830654$ & $727.94(8)$ & $-0.71$\\
+70 & $\frac{41435}{432}-\frac{1088}{27} L-\frac{409}{108} \pi^{2}-\frac{160}{9} L^{2}+\frac{32}{9} \pi^{2} L-\frac{128}{9} L^{3}+\frac{134}{3} \zeta_3$ & $95.34453786$ & $95.378(35)$ & $-0.96$\\
+71 & $\frac{28499}{18}-\frac{7136}{9} L-\frac{374}{27} \pi^{2}+\frac{704}{9} L^{2}-\frac{256}{9} L^{3}+60 \zeta_3$ & $997.2095973$ & $997.17(4)$ & $+0.99$\\
+72 & $\frac{7747}{54}+\frac{640}{27} L-\frac{125}{108} \pi^{2}-\frac{32}{3} L^{2}-\frac{19}{6} \zeta_3$ & $139.5386194$ & $139.50(6)$ & $+0.64$\\
+73 & $-\frac{10675}{432}+\frac{1024}{27} L+\frac{1}{36} \pi^{2}-\frac{32}{9} L^{2}-\frac{34}{3} \zeta_3$ & $-13.47983280$ & $-13.510(23)$ & $+1.31$\\
+74 & $\frac{6831}{16}+\frac{128}{3} L-\frac{91}{18} \pi^{2}+\frac{64}{3} L^{2}+\frac{16}{9} \pi^{2} L-49 \zeta_3$ & $370.1262574$ & $370.135(27)$ & $-0.32$\\
+75 & $-\frac{5401}{9}+\frac{3808}{9} L+\frac{547}{18} \pi^{2}-\frac{64}{3} L^{2}-229 \zeta_3-\frac{3}{20} \pi^{4}$ & $-307.0385846$ & $-307.10(17)$ & $+0.36$\\
+76 & $\frac{7}{6}$ & $1.166666667$ & $1.183(15)$ & $-1.09$\\
+77 & $-\frac{1183}{3}-\frac{7096}{9} L+\frac{2165}{54} \pi^{2}+\frac{1136}{9} L^{2}+\frac{32}{9} \pi^{2} L-\frac{64}{3} L^{3}-\frac{28}{3} \zeta_3-\frac{3}{20} \pi^{4}$ & $-493.1107189$ & $-493.04(14)$ & $-0.51$\\
+78 & $\frac{106341}{4}-11232 L-\frac{197}{3} \pi^{2}-64 L^{2}-256 \pi^{2} L+1998 \zeta_3$ & $18771.35890$ & $18770.6(10)$ & $+0.76$\\
+\end{longtable}
+}
+\begin{thebibliography}{9}
+\bibitem{paper} A.~Kärkkäinen, P.~Navarrete, M.~Nurmela, R.~Paatelainen, Y.~Schröder and K.~Seppänen,
+\emph{The full four-loop contribution to the pressure of cold and dense QCD},
+\href{https://arxiv.org/abs/2612.27160}{arXiv:2612.27160}.
+\end{thebibliography}
+\end{document}
